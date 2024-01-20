@@ -1,0 +1,120 @@
+.deviceCard {
+    padding: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+
+    .header {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
+    .body {
+        display: flex;
+        gap: 20px;
+
+        .icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .svg {
+                height: 40px;
+                transition: all 0.3s;
+            }
+        }
+
+        .detail {
+            .name {
+                font-weight: 500;
+                font-size: 15px;
+            }
+
+            .lastActivate {
+                width: 100px;
+                color: var(--natural-5);
+                margin-top: 10px;
+                transform: translate3d(0, 0, 0);
+                opacity: 1;
+                transition: all 0.3s;
+            }
+        }
+
+        .value {
+            width: 100%;
+            transition: all 0.3s;
+            position: absolute;
+            transform: translate3d(0, -50px, 0);
+            opacity: 0;
+
+            .slider {
+                width: 100%;
+                max-width: 100px;
+                height: 30px;
+                border-radius: 20px;
+                overflow: hidden;
+                background-color: rgba($color: #fff, $alpha: 0.3);
+
+                .sliderThumb {
+                    height: 20px;
+                    cursor: pointer;
+                    color: #000;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 5px;
+                    background-color: #aaa;
+                    border-radius: 10px;
+                    top: 5px;
+                    margin-left: -10px;
+                }
+
+                .sliderTrack {
+                    height: 30px;
+
+                    &:nth-child(1) {
+                        background-color: rgba($color: #fff, $alpha: 0.7);
+                    }
+                }
+            }
+        }
+    }
+
+    &.showValue {
+        .body {
+            .value {
+                transform: translate3d(0, -35px, 0);
+                opacity: 1;
+            }
+
+            .detail {
+                .lastActivate {
+                    transform: translate3d(0, 20px, 0);
+                    opacity: 0;
+                }
+            }
+        }
+    }
+
+
+    .switchToValue {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 10px;
+        width: 20px;
+        position: relative;
+        z-index: 100;
+
+        svg {
+            cursor: pointer;
+        }
+    }
+
+}

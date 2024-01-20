@@ -1,16 +1,17 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
-
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import reportWebVitals from "./reportWebVitals";
+import { AppView } from "views";
+import { ConfigProvider, theme } from "antd";
+const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
+const { darkAlgorithm } = theme;
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+    <React.StrictMode>
+        <ConfigProvider theme={{ algorithm: darkAlgorithm, token: { colorPrimary: "#f78147" } }}>
+            <AppView />
+        </ConfigProvider>
+    </React.StrictMode>
 );
 
 // If you want to start measuring performance in your app, pass a function

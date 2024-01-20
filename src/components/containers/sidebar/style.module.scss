@@ -1,0 +1,138 @@
+.sidebar {
+    width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    gap: 10px;
+    border-right: 1px solid var(--border-color);
+
+    .profile {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border-bottom: 1px solid var(--border-color);
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 30px;
+
+        .userImage {
+            width: 60px;
+            height: 60px;
+            border-radius: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--color-4);
+        }
+
+        .name {
+            text-align: center;
+        }
+    }
+
+    .content {
+        flex: 1;
+        flex-grow: 1;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+
+        .addBtn {
+            border: 3px dashed var(--color-1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+
+            svg {
+                font-size: 22px;
+            }
+
+            .btnContainer {
+                font-size: 12px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                text-align: center;
+                padding: 10px;
+                transition: all 0.3s;
+                color: var(--natural-2);
+                transform: scale(1);
+            }
+
+            &:hover {
+                border-color: var(--natural-2);
+
+                .btnContainer {
+                    transform: scale(1.1);
+                }
+            }
+        }
+
+        .nextSchedule {
+            text-align: center;
+        }
+
+        :global {
+            .ant-steps {
+                .ant-steps-item {
+
+                    .ant-steps-item-tail,
+                    .ant-steps-item-icon {
+                        transition: all 0.3s;
+                        transform: translate(35px, 0);
+                    }
+
+                    .ant-steps-item-content {
+                        transform: scale(0) translate(-15px, 0);
+                        opacity: 0;
+                        transition: all 0.3s;
+                        text-align: center;
+
+                        * {
+                            text-align: center;
+                            padding-inline-end: unset;
+                        }
+                    }
+                }
+
+                &:hover {
+                    .ant-steps-item {
+
+                        .ant-steps-item-tail,
+                        .ant-steps-item-icon {
+                            transform: translate(-40px, 0);
+                        }
+
+                        .ant-steps-item-content {
+                            transform: scale(1) translate(-15px, 0);
+                            opacity: 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .footer {
+        .item {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border-radius: 100%;
+
+            &:hover {
+                background-color: var(--color-2);
+            }
+        }
+    }
+}

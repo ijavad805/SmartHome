@@ -1,0 +1,123 @@
+.roomCard {
+    overflow: hidden;
+    width: 150px;
+    height: 266px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    border: 5px solid var(--color-6);
+    padding: 20px;
+    cursor: pointer;
+
+    .image {
+        flex: 1;
+        flex-grow: 1;
+
+        &:after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            content: "";
+            display: block;
+            z-index: 2;
+            background: linear-gradient(0, #000, transparent, transparent);
+        }
+
+        &:before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            content: "";
+            display: block;
+            z-index: 2;
+            background: linear-gradient(0, transparent, transparent, #000);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate3d(-50%, -50%, 0);
+            width: 300%;
+            z-index: 1;
+
+
+        }
+    }
+
+    .detail {
+        display: flex;
+        position: relative;
+        z-index: 3;
+        gap: 15px;
+        align-items: center;
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translate(0, -20px);
+
+            &:nth-child(1) {
+                transition-delay: 0.2s;
+            }
+
+            &:nth-child(2) {
+                transition-delay: 0.4s;
+            }
+
+            &:nth-child(3) {
+                transition-delay: 0.6s;
+            }
+        }
+    }
+
+    .roomName {
+        font-weight: 500;
+        position: relative;
+        z-index: 2;
+        transform: translate(0, 19px);
+        transition: all 0.3s;
+    }
+
+    .roomActivity {
+        position: relative;
+        z-index: 2;
+        font-size: 12px;
+        opacity: 0;
+        transition: all 0.3s;
+    }
+
+    &:hover,
+    &.active {
+        .roomName {
+            transform: translate(0, 0);
+        }
+
+        .roomActivity {
+            opacity: 1;
+        }
+
+        .image {
+            &:before {
+                opacity: 1;
+            }
+        }
+
+        .detail {
+            .item {
+                opacity: 1;
+                transform: translate(0, 0);
+            }
+        }
+    }
+}

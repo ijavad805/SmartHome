@@ -1,0 +1,30 @@
+.widgetCard {
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+
+    .segmented{
+        background-color: var(--color-6);
+        .segmentItem {
+            :global {
+                .ant-segmented-item-label {
+                    display: flex;
+                    align-items: center;
+                }
+                .ant-segmented-item-icon{
+                    height: 20px;
+                }
+            }
+        }
+    }
+
+    .body{
+        height: 100%;
+    }
+}
+
+.svg {
+    fill: var(--natural-1);
+    height: 20px;
+}

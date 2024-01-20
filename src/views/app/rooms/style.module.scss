@@ -1,0 +1,49 @@
+.rooms {
+    overflow: auto;
+    overflow-x: hidden;
+    min-width: 240px;
+    border-right: 1px solid var(--color-3);
+
+    .container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 20px 0;
+        flex-direction: column;
+    }
+
+    .item {
+        position: relative;
+
+        .activator {
+            position: absolute;
+            top: 50%;
+            right: -80px;
+            transform: translate3d(0, -50%, 0) rotate(45deg);
+            width: 30px;
+            height: 30px;
+            background-color: var(--color-3);
+            transition: all 0.3s;
+            border-radius: 10px;
+
+            &.active {
+                right: -40px;
+            }
+        }
+    }
+
+    &::-webkit-scrollbar {
+        width: 0;
+        /* Width of the entire scrollbar */
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: #888;
+        /* Color of the scrollbar handle */
+    }
+
+    &::-webkit-scrollbar-track {
+        background-color: #f1f1f1;
+        /* Color of the scrollbar track */
+    }
+}
