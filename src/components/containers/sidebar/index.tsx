@@ -2,11 +2,12 @@ import { IScheduleItem } from "models/IScheduleItem";
 import classes from "./style.module.scss";
 import { Steps } from "antd";
 import { LogoutOutlined, ScheduleOutlined } from "@ant-design/icons";
-
+import { useNavigate } from "react-router-dom";
 interface IProps {
     schedules: IScheduleItem[];
 }
 export const Sidebar: React.FC<IProps> = ({ schedules }) => {
+    const navigate = useNavigate();
     return (
         <div className={classes.sidebar}>
             <div className={classes.profile}>
@@ -28,7 +29,7 @@ export const Sidebar: React.FC<IProps> = ({ schedules }) => {
                     progressDot
                 />
                 <div className={classes.nextSchedule}>Next schedule coming in 3H</div>
-                <div className={classes.addBtn}>
+                <div className={classes.addBtn} onClick={() => navigate("/add-schedule")}>
                     <div className={classes.btnContainer}>
                         <ScheduleOutlined />
                         ADD SCHEDULE

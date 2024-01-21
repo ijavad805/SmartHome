@@ -16,6 +16,7 @@ export const HourReporter = () => {
             }}
             axisTop={null}
             axisRight={null}
+            curve="cardinal"
             enableGridX={false}
             enableGridY={false}
             colors={{
@@ -67,6 +68,8 @@ export const HourReporter = () => {
             layers={[
                 "lines",
                 "axes",
+                "areas",
+                "points",
                 props => {
                     const { xScale } = props;
         
@@ -81,7 +84,7 @@ export const HourReporter = () => {
                                 y={0}
                                 width={endX - startX}
                                 height={"80%"}
-                                fill="red"
+                                fill="var(--color-5)"
                                 opacity={0.3}
                             />
                         );

@@ -5,7 +5,7 @@ import { Switch } from "antd";
 import Slider from "react-slider";
 import { BaseCard } from "../base-card";
 import { ReactSVG } from "react-svg";
-import { SwapOutlined, SwitcherOutlined } from "@ant-design/icons";
+import { SwapOutlined } from "@ant-design/icons";
 
 interface IProps {
     device: keyof typeof devices;

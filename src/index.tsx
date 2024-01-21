@@ -4,12 +4,15 @@ import "./index.css";
 import reportWebVitals from "./reportWebVitals";
 import { AppView } from "views";
 import { ConfigProvider, theme } from "antd";
+import { BrowserRouter } from "react-router-dom";
 const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
 const { darkAlgorithm } = theme;
 root.render(
     <React.StrictMode>
         <ConfigProvider theme={{ algorithm: darkAlgorithm, token: { colorPrimary: "#f78147" } }}>
-            <AppView />
+            <BrowserRouter>
+                <AppView />
+            </BrowserRouter>
         </ConfigProvider>
     </React.StrictMode>
 );

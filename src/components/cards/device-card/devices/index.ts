@@ -1,3 +1,4 @@
+import airConditionerDevice from "./airConditioner";
 import bulbDevice from "./bulbDevice";
 import cameraDevice from "./camera";
 import plugDevice from "./plug";
@@ -12,4 +13,5 @@ export const devices = {
     temp: tempDevice,
     plug: plugDevice,
     camera: cameraDevice,
+    airConditioner: airConditionerDevice,
 };

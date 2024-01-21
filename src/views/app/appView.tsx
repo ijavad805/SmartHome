@@ -1,13 +1,22 @@
 import { Sidebar } from "components";
 import { EnumScheduleStatus } from "models/EnumScheduleStatus";
 import classes from "./style.module.scss";
-import { Rooms } from "./rooms";
-import { ActiveRoom } from "./active-room";
-import { useState } from "react";
+import { RouterProvider, createBrowserRouter, useRoutes } from "react-router-dom";
+import Overview from "./overview";
+import { AddSchedule } from "./add-schedule";
 
+const router = [
+    {
+        path: "/",
+        element: <Overview />,
+    },
+    {
+        path: "/add-schedule",
+        element: <AddSchedule />,
+    },
+];
 export const AppView = () => {
-    const [activeRoom, setActiveRoom] = useState<number>(0);
-
+    const element = useRoutes(router);
     return (
         <div className={classes.appLayout}>
             <Sidebar
@@ -44,8 +53,7 @@ export const AppView = () => {
                     },
                 ]}
             />
-            <Rooms onChangeRoom={(ind: number) => setActiveRoom(ind)} activeRoom={activeRoom}/>
-            <ActiveRoom key={activeRoom}/>
+            {element}
         </div>
     );
 };

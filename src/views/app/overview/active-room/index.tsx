@@ -4,7 +4,6 @@ import { Statistics } from "./statistics";
 import { Devices } from "./devices/devices";
 import { Widgets } from "./widgets/widget";
 
-interface IProps {}
 export const ActiveRoom = () => {
     return (
         <div className={classes.activeRoom}>

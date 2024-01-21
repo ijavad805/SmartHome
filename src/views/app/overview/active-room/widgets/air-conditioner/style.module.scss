@@ -46,6 +46,10 @@
                 &.active {
                     background-color: var(--color-2);
                     color: var(--natural-1);
+
+                    .svg {
+                        fill: var(--color-5);
+                    }
                 }
             }
         }
