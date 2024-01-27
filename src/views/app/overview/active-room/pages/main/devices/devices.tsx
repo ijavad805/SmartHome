@@ -15,7 +15,7 @@ export const Devices = () => {
             <DeviceCard device="camera" renderKey={5} />
             <DeviceCard device="airConditioner" renderKey={6} />
             <ShowWithAnimation delay={700}>
-                <AddCard style={{ width: 268, height: 100 }}>
+                <AddCard style={{ height: 100 }}>
                     <PlusOutlined />
                     <div className={classes.text}>ADD DEVICE</div>
                 </AddCard>
