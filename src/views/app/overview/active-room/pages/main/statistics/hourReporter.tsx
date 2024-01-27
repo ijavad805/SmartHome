@@ -1,11 +1,14 @@
 import { ResponsiveLine } from "@nivo/line";
-import hourReporterData from "data/hourReporterData";
+import { hourReporterData, hourReporterDataWholeDay } from "data/hourReporterData";
 import { useState } from "react";
 
-export const HourReporter = () => {
+interface IProps {
+    wholeDay?: boolean;
+}
+export const HourReporter: React.FC<IProps> = props => {
     return (
         <ResponsiveLine
-            data={hourReporterData.usages}
+            data={props.wholeDay ? hourReporterDataWholeDay.usages : hourReporterData.usages}
             margin={{ top: 10, right: 0, bottom: 50, left: 0 }}
             xScale={{ type: "point" }}
             yScale={{
@@ -13,15 +16,17 @@ export const HourReporter = () => {
                 min: "auto",
                 max: "auto",
                 reverse: false,
+                stacked: true,
             }}
             axisTop={null}
             axisRight={null}
-            curve="cardinal"
+            axisBottom={{
+                tickRotation: props.wholeDay ? 45 : 0,
+            }}
+            curve="basis"
             enableGridX={false}
             enableGridY={false}
-            colors={{
-                scheme: "nivo",
-            }}
+            colors={item => item.color}
             enablePoints={false}
             pointSize={10}
             pointColor={{ theme: "background" }}
@@ -72,11 +77,11 @@ export const HourReporter = () => {
                 "points",
                 props => {
                     const { xScale } = props;
-        
-                    const roomEmptyAreas = hourReporterData.roomEmpty.map((period) => {
+
+                    const roomEmptyAreas = hourReporterData.roomEmpty.map(period => {
                         const startX = (xScale as any)(period.start);
                         const endX = (xScale as any)(period.end);
-            
+
                         return (
                             <rect
                                 key={`room-empty-${startX}-${endX}`}
@@ -89,7 +94,7 @@ export const HourReporter = () => {
                             />
                         );
                     });
-            
+
                     return <g>{roomEmptyAreas}</g>;
                 },
             ]}

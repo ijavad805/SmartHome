@@ -2,23 +2,28 @@ import { RoomCard } from "components/cards";
 import { roomsData } from "../overview/rooms";
 import classes from "./style.module.scss";
 import { useState } from "react";
-import { ArrowLeftOutlined, LeftOutlined } from "@ant-design/icons";
+import { ArrowLeftOutlined, ArrowRightOutlined, LeftOutlined } from "@ant-design/icons";
 import { DeviceCard } from "components/cards/device-card";
-import {useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { Screen, Text } from "components";
+import { Button, DatePicker, Divider, Drawer, Form, Input } from "antd";
+import { WeekDayInputs } from "components/week-day-input";
 
 export const AddSchedule = () => {
     const [selectedRooms, setSelectedRooms] = useState<number[]>([]);
+    const [visible, setVisible] = useState(false);
     const navigate = useNavigate();
 
     return (
-        <div className={classes.addSchedule}>
-            <div className={classes.header}>
-                <div className={classes.backBtn} onClick={() => navigate("/")}>
-                    <ArrowLeftOutlined />
-                    <span>Back</span>
-                </div>
-            </div>
-            <h2 className={classes.sectionTitle}>Please Select rooms</h2>
+        <Screen
+            title="Add Schedule"
+            backBtn={{ onClick: () => navigate("/") }}
+            className={classes.addSchedule}>
+            <Text
+                tx="Implementing an efficient scheduling system for spaces and devices"
+                preset="bigTitle"
+                className={classes.sectionTitle}
+            />
             <div className={classes.rooms}>
                 {roomsData.map((room, index) => (
                     <div
@@ -41,7 +46,12 @@ export const AddSchedule = () => {
                     </div>
                 ))}
             </div>
-            <h2 className={classes.sectionTitle}>Please set up the devices:</h2>
+            <Divider />
+            <Text
+                className={classes.sectionTitle}
+                tx={"Please set up the devices"}
+                preset="bigTitle"
+            />
             <div className={classes.devices}>
                 <DeviceCard device="bulb" renderKey={0} active />
                 <DeviceCard device="plug" renderKey={1} active />
@@ -50,7 +60,32 @@ export const AddSchedule = () => {
                 <DeviceCard device="wifi" renderKey={4} />
                 <DeviceCard device="camera" renderKey={5} />
                 <DeviceCard device="airConditioner" renderKey={6} />
+                <div className={classes.nextBtn} onClick={() => setVisible(true)}>
+                    <Text tx="Click for next step" />
+                    <ArrowRightOutlined />
+                </div>
             </div>
-        </div>
+
+            <Drawer
+                open={visible}
+                onClose={() => setVisible(false)}
+                title={"ADD NEW SCHEDULE"}
+                footer={<Button type={"primary"} onClick={() => setVisible(false)}>ADD SCHEDULE</Button>}>
+                <Form layout="vertical">
+                    <Form.Item label={"Schedule Name"} name={"name"}>
+                        <Input />
+                    </Form.Item>
+                    <Form.Item label={"Days"} name={"days"}>
+                        <WeekDayInputs />
+                    </Form.Item>
+                    <Form.Item label={"Start Date"} name={"startDate"}>
+                        <DatePicker.TimePicker />
+                    </Form.Item>
+                    <Form.Item label={"End Date"} name={"endDate"}>
+                        <DatePicker.TimePicker />
+                    </Form.Item>
+                </Form>
+            </Drawer>
+        </Screen>
     );
 };

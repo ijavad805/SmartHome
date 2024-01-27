@@ -2,12 +2,44 @@
     background-color: var(--color-8);
     margin: 10px;
     border-radius: 20px;
-    animation: onLoadAnimation 0.5s;
-    animation-iteration-count: 1;
-    animation-fill-mode: forwards;
-    opacity: 0;
-    transform: translate3d(-50px, 0, 0);
     border: 1px solid rgba($color: #000000, $alpha: 0.3);
+    display: flex;
+    flex-direction: column;
+
+    .body {
+        flex: 1;
+        flex-grow: 1;
+        display: flex;
+
+        .sidebar {
+            background-color: var(--color-1);
+            border-radius: 0 20px 20px 0;
+            position: relative;
+
+            .sidebarBody {
+                margin: 10px;
+            }
+
+            &:after {
+                content: "";
+                display: block;
+                width: 0;
+                height: 0;
+                border-right: 20px solid var(--color-1) ;
+                border-top: 20px solid transparent;
+                border-bottom: 20px solid transparent;
+                position: absolute;
+                top: 50%;
+                left: -5px;
+                transform: translate3d(-50%, 0, 0);
+            }
+
+        }
+
+        .content {
+            flex: 1;
+        }
+    }
 }
 
 

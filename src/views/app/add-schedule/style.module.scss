@@ -1,7 +1,7 @@
 .addSchedule {
     padding: 10px;
     flex: 1;
-    
+
     .header {
         display: flex;
 
@@ -16,6 +16,11 @@
                 background-color: rgba($color: #fff, $alpha: 0.125);
             }
         }
+    }
+
+    .sectionTitle {
+        width: 50%;
+        margin-bottom: 20px;
     }
 
     .rooms {
@@ -37,5 +42,38 @@
     .devices {
         display: grid;
         grid-template-columns: 20% 20% 20% 20% 20%;
+
+        .nextBtn {
+            display: flex;
+            justify-content: end;
+            align-items: end;
+            max-height: 60px;
+            margin-top: 10px;
+            flex-direction: column;
+            gap: 20px;
+            cursor: pointer;
+            background: linear-gradient(45deg, transparent, transparent, var(--color-5));
+            border-radius: 20px;
+            padding: 20px;
+            font-weight: 100;
+
+            svg {
+                font-size: 25px;
+                transition: all 0.3s;
+                transform: translate(0, 0);
+            }
+
+            &:hover {
+                svg {
+                    transform: translate(5px, 0);
+                }
+            }
+        }
+    }
+}
+
+:global{
+    .ant-picker{
+        display: block;
     }
 }

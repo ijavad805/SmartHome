@@ -2,7 +2,10 @@ import { ResponsivePie } from "@nivo/pie";
 import { deviceUsageChartData } from "data/deviceUsageChartData";
 import makeColor from "helper/makeColor";
 
-const DeviceUsageChart = () => {
+interface IProps {
+    withLegends?: boolean;
+}
+const DeviceUsageChart: React.FC<IProps> = (props) => {
     return (
         <ResponsivePie
             data={deviceUsageChartData}

@@ -7,7 +7,7 @@ import { AddSchedule } from "./add-schedule";
 
 const router = [
     {
-        path: "/",
+        path: "/*",
         element: <Overview />,
     },
     {

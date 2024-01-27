@@ -1,0 +1,71 @@
+.statisticsPage {
+    .header {
+        display: flex;
+        justify-content: space-between;
+
+        .side {
+            display: flex;
+
+            &:nth-child(1) {
+                display: block;
+                margin-left: 10px;
+            }
+
+            &:nth-child(2) {
+                justify-content: end;
+            }
+        }
+    }
+}
+
+
+.headerItem {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    .label {
+        text-align: center;
+        font-weight: bold;
+    }
+}
+
+.card {
+    text {
+        fill: #FFF !important;
+    }
+
+    .content {
+        height: 300px;
+    }
+
+    .emptySpaceLegend {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+
+        .cub {
+            width: 50px;
+            height: 100px;
+            background-color: var(--color-5);
+            opacity: 0.6;
+        }
+    }
+}
+
+.filterSection {
+    margin: 10px;
+}
+
+.deviceUsageChart {
+    height: 300px;
+
+    .content {
+        height: 300px;
+
+
+        * {
+            color: #000;
+        }
+    }
+}

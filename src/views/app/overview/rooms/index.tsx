@@ -81,7 +81,7 @@ export const Rooms: React.FC<IProps> = props => {
                 ))}
                 <AddCard style={{ width: 200, height: 316, borderColor: "var(--color-1)" }}>
                     <PlusOutlined />
-                    <div className={classes.text}>ADD ROOM</div>
+                    <div className={classes.text}>ADD SPACE</div>
                 </AddCard>
             </div>
         </div>

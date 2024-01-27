@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { devices } from "./devices";
 import classes from "./style.module.scss";
 import { Switch } from "antd";
@@ -19,7 +19,7 @@ export const DeviceCard: React.FC<IProps> = props => {
     const [active, setActive] = useState<boolean>(props.active ? props.active : false);
     const [value, setValue] = useState<number>(props.value ? props.value : 0);
     const [showValue, setShowValue] = useState<boolean>(false);
-    const device = devices[props.device];
+    const device = useMemo(() => devices[props.device], []);
 
     useEffect(() => props?.onChange && props?.onChange(active, value), [value, active]);
 

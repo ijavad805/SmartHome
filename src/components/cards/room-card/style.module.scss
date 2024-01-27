@@ -9,12 +9,14 @@
     border: 5px solid var(--color-6);
     padding: 20px;
     cursor: pointer;
+    user-select: none;
 
     .image {
         flex: 1;
         flex-grow: 1;
 
         &:after {
+            transition: all 0.3s;
             position: absolute;
             top: 0;
             left: 0;
@@ -27,6 +29,7 @@
         }
 
         &:before {
+            transition: all 0.3s;
             position: absolute;
             top: 0;
             left: 0;
@@ -117,6 +120,19 @@
             .item {
                 opacity: 1;
                 transform: translate(0, 0);
+            }
+        }
+    }
+
+    &.active {
+        .image {
+            &:before {
+                opacity: 1;
+            }
+
+            &:after {
+                background: linear-gradient(0, var(--color-3), transparent, transparent);
+
             }
         }
     }

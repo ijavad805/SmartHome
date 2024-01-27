@@ -1,0 +1,30 @@
+.checkbox {
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+
+    .rightSide {
+        display: flex;
+        gap: 10px;
+    }
+
+    .leftSide {
+        display: flex;
+        gap: 10px;
+
+        .icon {
+            width: 30px;
+
+            svg {
+                height: 20px;
+                color: #fff;
+            }
+        }
+    }
+
+
+    &.active {
+        color: #fff;
+    }
+}

@@ -1,0 +1,15 @@
+.legends {
+    max-width: 250px;
+
+    .legend {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+
+        .cub {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+        }
+    }
+}

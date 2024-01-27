@@ -1,0 +1,41 @@
+.screen {
+    height: calc(100vh - 20px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    overflow: auto;
+
+    &.withDarkBg {
+        background: linear-gradient(45deg, var(--color-1), var(--color-6));
+    }
+
+    .header {
+        display: flex;
+        gap: 10px;
+        padding: 10px;
+        align-items: center;
+        margin-bottom: 30px;
+
+        .backBtn {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 10px;
+
+            svg {
+                font-size: 25px;
+            }
+
+            &:hover {
+                background-color: rgba($color: #fff, $alpha: 0.5);
+            }
+        }
+    }
+
+    .body{
+        padding: 20px;
+    }
+}
