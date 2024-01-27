@@ -6,14 +6,14 @@ import { AddCard } from "components/cards/add-card";
 export const Devices = () => {
     return (
         <div className={classes.devices}>
-            <DeviceCard device="bulb" renderKey={0} active/>
-            <DeviceCard device="plug" renderKey={1} active/>
+            <DeviceCard device="bulb" renderKey={0} active />
+            <DeviceCard device="plug" renderKey={1} active />
             <DeviceCard device="speaker" renderKey={2} />
             <DeviceCard device="temp" renderKey={3} />
             <DeviceCard device="wifi" renderKey={4} />
             <DeviceCard device="camera" renderKey={5} />
             <DeviceCard device="airConditioner" renderKey={6} />
-            <AddCard style={{ width: 268, height: 100 }}>
+            <AddCard style={{ height: 100 }}>
                 <PlusOutlined />
                 <div className={classes.text}>ADD DEVICE</div>
             </AddCard>
