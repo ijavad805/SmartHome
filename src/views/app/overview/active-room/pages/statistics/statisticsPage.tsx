@@ -9,6 +9,8 @@ import { FilterSection } from "./filterSection";
 import DeviceUsageChart from "../main/statistics/deviceUsageChart";
 import { deviceUsageChartData } from "data/deviceUsageChartData";
 import makeColor from "helper/makeColor";
+import { AddCard } from "components/cards/add-card";
+import { PlusOutlined } from "@ant-design/icons";
 export const StatisticsPage = () => {
     const navigate = useNavigate();
 
@@ -20,8 +22,12 @@ export const StatisticsPage = () => {
             className={classes.statisticsPage}>
             <div className={classes.header}>
                 <div className={classes.side}>
-                    <Text preset="bigTitle" tx="Here's a quick snapshot" />
-                    <Text preset="bigTitle" tx="of your room" />
+                    <ShowWithAnimation delay={100}>
+                        <Text preset="bigTitle" tx="Here's a quick snapshot" />
+                    </ShowWithAnimation>
+                    <ShowWithAnimation delay={200}>
+                        <Text preset="bigTitle" tx="of your room" />
+                    </ShowWithAnimation>
                 </div>
                 <div className={classes.side}>
                     <HeaderItem
@@ -73,16 +79,28 @@ export const StatisticsPage = () => {
                                         };
                                     }}
                                 />
-                                <Legends legends={deviceUsageChartData.map(i => ({
-                                    name: i.label,
-                                    color: makeColor(deviceUsageChartData.findIndex(item => item.id === i.id)),
-                                }))}/>
+                                <Legends
+                                    legends={deviceUsageChartData.map(i => ({
+                                        name: i.label,
+                                        color: makeColor(
+                                            deviceUsageChartData.findIndex(item => item.id === i.id)
+                                        ),
+                                    }))}
+                                />
                             </Space>
                         }
                         className={classes.deviceUsageChart}
                         contentClassName={classes.content}>
                         <DeviceUsageChart />
                     </BaseCard>
+                </Col>
+                <Col span={12}>
+                    <ShowWithAnimation delay={300}>
+                        <AddCard style={{ height: 300 }}>
+                            <PlusOutlined />
+                            <Text tx="ADD MORE CHART" />
+                        </AddCard>
+                    </ShowWithAnimation>
                 </Col>
             </Row>
         </Screen>

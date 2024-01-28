@@ -21,7 +21,8 @@ export const HourReporter: React.FC<IProps> = props => {
             axisTop={null}
             axisRight={null}
             axisBottom={{
-                tickRotation: props.wholeDay ? 45 : 0,
+                tickRotation: props.wholeDay ? 45 : 15,
+                tickSize: 0.7
             }}
             curve="basis"
             enableGridX={false}
