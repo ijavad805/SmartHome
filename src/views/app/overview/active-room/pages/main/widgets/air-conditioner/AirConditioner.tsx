@@ -8,13 +8,19 @@ import octagonXmark from "./icons/octagon-xmark.svg";
 import housePersonLeave from "./icons/house-person-leave.svg";
 import { ReactSVG } from "react-svg";
 import { useState } from "react";
+import { useResponsive } from "helper";
 
 export const AirConditioner = () => {
     const [activeMode, setActiveMode] = useState(0);
     const [autoTurnOn, setAutoTurnOn] = useState(0);
+    const { responsiveClasses } = useResponsive();
 
     return (
-        <div className={classes.airConditioner}>
+        <div
+            className={`${classes.airConditioner} ${responsiveClasses(
+                classes.tablet,
+                classes.mobile
+            )}`}>
             <div className={classes.knob}>
                 <Knob format={value => <>{Math.round((value * 20) / 100 + 16)} °C</>} />
             </div>
@@ -116,10 +122,14 @@ interface IProps {
     active: boolean;
     onClick: () => void;
 }
+
 const ModeItem: React.FC<IProps> = props => {
+    const { responsiveClasses } = useResponsive();
     return (
         <div
-            className={`${classes.modeItem} ${props.active ? classes.active : ""}`}
+            className={`${classes.modeItem} ${
+                props.active ? classes.active : ""
+            } ${responsiveClasses(classes.tablet, classes.mobile)}`}
             onClick={props.onClick}>
             {props.icon}
             <div className={classes.name}>{props.name}</div>

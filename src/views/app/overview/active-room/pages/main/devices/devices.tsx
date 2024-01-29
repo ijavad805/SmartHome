@@ -3,10 +3,12 @@ import classes from "./style.module.scss";
 import { PlusOutlined } from "@ant-design/icons";
 import { AddCard } from "components/cards/add-card";
 import { ShowWithAnimation } from "components";
+import { useResponsive } from "helper";
 
 export const Devices = () => {
+    const { responsiveClasses } = useResponsive();
     return (
-        <div className={classes.devices}>
+        <div className={`${classes.devices} ${responsiveClasses(classes.tablet, classes.mobile)}`}>
             <DeviceCard device="bulb" renderKey={0} active />
             <DeviceCard device="plug" renderKey={1} active />
             <DeviceCard device="speaker" renderKey={2} />

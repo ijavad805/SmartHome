@@ -1,5 +1,6 @@
 import { ShowWithAnimation } from "components/show-with-animation";
 import classes from "./style.module.scss";
+import { useResponsive } from "helper";
 
 interface IProps {
     children: React.ReactNode;
@@ -14,10 +15,14 @@ interface IProps {
     extra?: React.ReactNode;
 }
 export const BaseCard: React.FC<IProps> = props => {
+    const { responsiveClasses } = useResponsive();
     return (
         <ShowWithAnimation
             delay={props.animation.delay}
-            className={`${classes.baseCard} ${props.className}`}
+            className={`${classes.baseCard} ${props.className} ${responsiveClasses(
+                classes.tablet,
+                classes.mobile
+            )} `}
             onClick={props.onClick}>
             {(props.title || props.extra) && (
                 <div className={classes.header}>

@@ -18,7 +18,16 @@
             font-size: 25px;
         }
     }
+
+    &.tablet {
+        grid-template-columns: 33.33% 33.33% 33.33%;
+    }
+
+    &.mobile {
+        grid-template-columns: 100%;
+    }
 }
+
 
 
 @media screen and (max-width: 1700px) {

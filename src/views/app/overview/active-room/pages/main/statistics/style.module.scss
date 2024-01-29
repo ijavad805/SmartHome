@@ -5,11 +5,13 @@
     .statistics {
         height: 200px;
         color: #fff;
+
         &.customColor {
             text {
                 fill: #FFF !important;
             }
         }
+
         .content {
             height: 200px;
 
@@ -42,8 +44,22 @@
             color: var(--natural-1);
         }
 
-        svg{
+        svg {
             font-size: 40px;
+        }
+    }
+
+    &.tablet {
+        grid-template-columns: 33.33% 33.33% 33.33%;
+        .seeMore {
+            height: 50px;
+            flex-direction: row;
+            justify-content: start;
+            margin-left: 20px;
+
+            svg {
+                font-size: 25px;
+            }
         }
     }
 }

@@ -4,12 +4,31 @@
     animation-fill-mode: forwards;
     opacity: 0;
     transform: translate3d(-50px, 0, 0);
+
+    &.mobile {
+        transform: translate3d(0, -50px, 0);
+        animation: onLoadAnimationMobile 0.5s;
+        animation-iteration-count: 1;
+        animation-fill-mode: forwards;
+    }
 }
 
 @keyframes onLoadAnimation {
     0% {
         opacity: 0;
         transform: translate3d(-50px, 0, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes onLoadAnimationMobile {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -50px, 0);
     }
 
     100% {

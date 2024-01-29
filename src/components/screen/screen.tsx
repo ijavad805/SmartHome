@@ -3,6 +3,7 @@ import classes from "./style.module.scss";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { Text } from "components/text";
+import { useResponsive } from "helper";
 
 interface IProps {
     title: string;
@@ -17,6 +18,7 @@ interface IProps {
 }
 export const Screen: React.FC<IProps> = props => {
     const navigation = useNavigate();
+    const { responsiveClasses } = useResponsive();
 
     useEffect(() => {
         window.document.title = props.title;
@@ -26,7 +28,7 @@ export const Screen: React.FC<IProps> = props => {
         <div
             className={`${classes.screen} ${props.withDarkBg ? classes.withDarkBg : ""} ${
                 props.className
-            }`}>
+            } ${responsiveClasses(classes.tablet, classes.mobile)}`}>
             <div className={classes.header}>
                 {props.backBtn && (
                     <div

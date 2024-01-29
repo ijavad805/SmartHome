@@ -5,6 +5,9 @@
     align-items: center;
     padding: 10px;
     gap: 10px;
+    height: calc(100vh - 20px);
+    position: sticky;
+    top: 0px;
     border-right: 1px solid var(--border-color);
 
     .profile {
@@ -132,6 +135,47 @@
 
             &:hover {
                 background-color: var(--color-2);
+            }
+        }
+    }
+
+    &.tablet,
+    &.mobile {
+        flex-direction: row;
+        width: unset;
+        height: unset;
+        border: unset;
+        border-bottom: 1px solid var(--border-color);
+        padding: 0px 10px;
+        z-index: 100;
+        background: var(--bg-background);
+
+        .profile {
+            flex-direction: row;
+            padding: unset;
+            border: unset;
+
+            .userImage {
+                min-width: 30px;
+                width: 30px;
+                height: 30px;
+                min-height: 30px;
+            }
+        }
+
+        .content {
+            border: unset;
+            justify-content: end;
+            align-items: end;
+        }
+
+        .addBtn {
+            .btnContainer {
+                font-size: 12px;
+
+                svg {
+                    font-size: 15px;
+                }
             }
         }
     }

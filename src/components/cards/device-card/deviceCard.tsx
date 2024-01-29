@@ -6,6 +6,7 @@ import Slider from "react-slider";
 import { BaseCard } from "../base-card";
 import { ReactSVG } from "react-svg";
 import { SwapOutlined } from "@ant-design/icons";
+import { useResponsive } from "helper";
 
 interface IProps {
     device: keyof typeof devices;
@@ -20,12 +21,15 @@ export const DeviceCard: React.FC<IProps> = props => {
     const [value, setValue] = useState<number>(props.value ? props.value : 0);
     const [showValue, setShowValue] = useState<boolean>(false);
     const device = useMemo(() => devices[props.device], []);
+    const { responsiveClasses } = useResponsive();
 
     useEffect(() => props?.onChange && props?.onChange(active, value), [value, active]);
 
     return (
         <BaseCard
-            className={`${classes.deviceCard}  ${showValue ? classes.showValue : ""}`}
+            className={`${classes.deviceCard}  ${
+                showValue ? classes.showValue : ""
+            } ${responsiveClasses(classes.tablet, classes.mobile)}`}
             animation={{ delay: props.renderKey * 100 }}>
             <div className={classes.container}>
                 <div className={classes.body}>

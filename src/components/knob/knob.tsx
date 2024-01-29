@@ -62,6 +62,8 @@ const Knob: React.FC<IProps> = props => {
         //For clarification, see my basic trig explanation at:
         //https://www.quora.com/What-is-the-significance-of-the-number-pi-to-the-universe/answer/Kevin-Lam-15
         function onMouseMove(event: any) {
+            event.stopPropagation();
+            event.preventDefault();
             knobPositionX = boundingRectangle.left; //get knob's global x position
             knobPositionY = boundingRectangle.top; //get knob's global y position
 

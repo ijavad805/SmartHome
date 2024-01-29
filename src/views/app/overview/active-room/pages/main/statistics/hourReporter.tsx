@@ -1,11 +1,13 @@
 import { ResponsiveLine } from "@nivo/line";
 import { hourReporterData, hourReporterDataWholeDay } from "data/hourReporterData";
+import { useResponsive } from "helper";
 import { useState } from "react";
 
 interface IProps {
     wholeDay?: boolean;
 }
 export const HourReporter: React.FC<IProps> = props => {
+    const { isDesktop } = useResponsive();
     return (
         <ResponsiveLine
             data={props.wholeDay ? hourReporterDataWholeDay.usages : hourReporterData.usages}
@@ -21,8 +23,8 @@ export const HourReporter: React.FC<IProps> = props => {
             axisTop={null}
             axisRight={null}
             axisBottom={{
-                tickRotation: props.wholeDay ? 45 : 15,
-                tickSize: 0.7
+                tickRotation: props.wholeDay ? 45 : isDesktop ? 15 : 45,
+                tickSize: 0.7,
             }}
             curve="basis"
             enableGridX={false}

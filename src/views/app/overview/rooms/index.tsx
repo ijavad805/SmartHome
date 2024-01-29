@@ -5,9 +5,11 @@ import bed_room_img2 from "assets/images/bed_room_2.webp";
 import bed_room_img3 from "assets/images/bed_room3.webp";
 import home_img from "assets/images/home.webp";
 import living_room_img from "assets/images/living_room.webp";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AddCard } from "components/cards/add-card";
 import { PlusOutlined } from "@ant-design/icons";
+import { useResponsive } from "helper";
+import { useParallax } from "helper/useParallex";
 
 export const roomsData = [
     { image: <img src={home_img} alt="home" />, activity: 44, light: 56, name: "Home", tmp: 18 },
@@ -46,10 +48,17 @@ interface IProps {
 }
 export const Rooms: React.FC<IProps> = props => {
     const mainDivRef = useRef<HTMLDivElement>(null);
+    const { responsiveClasses, isDesktop } = useResponsive();
+    const height = useParallax({ end: 60, start: 280, endLine: 300 });
+
+    console.log(height);
 
     return (
-        <div className={classes.rooms} ref={mainDivRef}>
-            <div className={classes.container}>
+        <div
+            className={`${classes.rooms} ${responsiveClasses(classes.tablet, classes.mobile)}`}
+            style={{ height }}
+            ref={mainDivRef}>
+            <div className={classes.container} style={{ height }}>
                 {roomsData.map((room, index) => (
                     <div
                         onClick={() => {
@@ -57,7 +66,8 @@ export const Rooms: React.FC<IProps> = props => {
                             if (mainDivRef.current) {
                                 mainDivRef.current.scrollTo({
                                     behavior: "smooth",
-                                    top: index * (314 + 20),
+                                    top: !isDesktop ? 0 : index * (314 + 20),
+                                    left: isDesktop ? 0 : index * (162 + 20),
                                 });
                             }
                         }}
@@ -79,7 +89,7 @@ export const Rooms: React.FC<IProps> = props => {
                         />
                     </div>
                 ))}
-                <AddCard style={{ width: 200, height: 316, borderColor: "var(--color-1)" }}>
+                <AddCard className={`${classes.addRoom}`}>
                     <PlusOutlined />
                     <div className={classes.text}>ADD SPACE</div>
                 </AddCard>

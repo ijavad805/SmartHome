@@ -5,6 +5,7 @@ import reportWebVitals from "./reportWebVitals";
 import { AppView } from "views";
 import { ConfigProvider, theme } from "antd";
 import { BrowserRouter } from "react-router-dom";
+
 const root = ReactDOM.createRoot(document.getElementById("root") as HTMLElement);
 const { darkAlgorithm } = theme;
 root.render(

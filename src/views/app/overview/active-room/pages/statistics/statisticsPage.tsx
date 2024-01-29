@@ -11,15 +11,20 @@ import { deviceUsageChartData } from "data/deviceUsageChartData";
 import makeColor from "helper/makeColor";
 import { AddCard } from "components/cards/add-card";
 import { PlusOutlined } from "@ant-design/icons";
+import { useResponsive } from "helper";
 export const StatisticsPage = () => {
     const navigate = useNavigate();
+    const { responsiveClasses } = useResponsive();
 
     return (
         <Screen
             title="Statistics"
             backBtn={{ onClick: () => navigate("/", { replace: true }) }}
             withDarkBg
-            className={classes.statisticsPage}>
+            className={`${classes.statisticsPage} ${responsiveClasses(
+                classes.tablet,
+                classes.mobile
+            )}`}>
             <div className={classes.header}>
                 <div className={classes.side}>
                     <ShowWithAnimation delay={100}>
@@ -48,10 +53,10 @@ export const StatisticsPage = () => {
             <Divider />
             <FilterSection />
             <Row>
-                <Col span={12}>
+                <Col span={12} sm={24} md={12}>
                     <ReportEmptyRoom />
                 </Col>
-                <Col span={12}>
+                <Col span={12} sm={24} md={12}>
                     <BaseCard
                         animation={{ delay: 200 }}
                         sidebar={
@@ -94,7 +99,7 @@ export const StatisticsPage = () => {
                         <DeviceUsageChart />
                     </BaseCard>
                 </Col>
-                <Col span={12}>
+                <Col span={12} sm={24} md={12}>
                     <ShowWithAnimation delay={300}>
                         <AddCard style={{ height: 300 }}>
                             <PlusOutlined />

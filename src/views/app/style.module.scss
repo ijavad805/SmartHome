@@ -1,4 +1,9 @@
-.appLayout{
+.appLayout {
     display: flex;
-    height: 100vh;
+
+    &.mobile,
+    &.tablet {
+        flex-direction: column;
+        height: unset;
+    }
 }

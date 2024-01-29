@@ -6,12 +6,18 @@ import { HourReporter } from "./hourReporter";
 import { useNavigate } from "react-router-dom";
 import { ShowWithAnimation } from "components";
 import { RightCircleOutlined } from "@ant-design/icons";
+import { useResponsive } from "helper";
 
 export const Statistics = () => {
     const navigator = useNavigate();
+    const { responsiveClasses } = useResponsive();
 
     return (
-        <div className={classes.containerStatistics}>
+        <div
+            className={`${classes.containerStatistics} ${responsiveClasses(
+                classes.tablet,
+                classes.mobile
+            )}`}>
             <BaseCard
                 contentClassName={classes.content}
                 className={classes.statistics}

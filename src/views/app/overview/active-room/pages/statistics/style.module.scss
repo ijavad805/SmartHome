@@ -16,6 +16,20 @@
             }
         }
     }
+
+    &.tablet,
+    &.mobile {
+        .header {
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .side {
+            &:nth-child(2) {
+                justify-content: center;
+            }
+        }
+    }
 }
 
 

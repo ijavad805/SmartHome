@@ -1,10 +1,8 @@
 .screen {
-    height: calc(100vh - 20px);
     flex: 1;
     display: flex;
     flex-direction: column;
     padding: 10px;
-    overflow: auto;
 
     &.withDarkBg {
         background: linear-gradient(45deg, var(--color-1), var(--color-6));
@@ -35,7 +33,24 @@
         }
     }
 
-    .body{
+    .body {
         padding: 20px;
+    }
+
+    &.tablet,
+    &.mobile {
+        padding: unset;
+        overflow: unset;
+        height: unset;
+        flex: 1;
+        padding-bottom: 20px;
+
+        .header {
+            margin-bottom: unset;
+        }
+
+        .body {
+            padding: unset;
+        }
     }
 }

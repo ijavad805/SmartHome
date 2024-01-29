@@ -1,4 +1,10 @@
-.overview{
+.overview {
     display: flex;
     flex: 1;
+
+    &.mobile,
+    &.tablet {
+        flex-direction: column;
+
+    }
 }

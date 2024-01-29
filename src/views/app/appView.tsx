@@ -4,6 +4,7 @@ import classes from "./style.module.scss";
 import { RouterProvider, createBrowserRouter, useRoutes } from "react-router-dom";
 import Overview from "./overview";
 import { AddSchedule } from "./add-schedule";
+import { useResponsive } from "helper";
 
 const router = [
     {
@@ -17,8 +18,11 @@ const router = [
 ];
 export const AppView = () => {
     const element = useRoutes(router);
+    const { isMobile, responsiveClasses } = useResponsive();
+
     return (
-        <div className={classes.appLayout}>
+        <div
+            className={`${classes.appLayout} ${responsiveClasses(classes.tablet, classes.mobile)}`}>
             <Sidebar
                 schedules={[
                     {

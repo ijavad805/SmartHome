@@ -10,6 +10,7 @@
     padding: 20px;
     cursor: pointer;
     user-select: none;
+    transition: all 0.3s;
 
     .image {
         flex: 1;
@@ -102,6 +103,17 @@
 
     &:hover,
     &.active {
+        .image {
+            &:before {
+                opacity: 1;
+            }
+
+            &:after {
+                background: linear-gradient(0, var(--color-3), transparent, transparent);
+
+            }
+        }
+
         .roomName {
             transform: translate(0, 0) !important;
         }
@@ -124,16 +136,19 @@
         }
     }
 
-    &.active {
-        .image {
-            &:before {
-                opacity: 1;
-            }
+    &.tablet,
+    &.mobile {
+        width: 112px;
+        height: 200px;
 
-            &:after {
-                background: linear-gradient(0, var(--color-3), transparent, transparent);
-
+        .detail {
+            .item {
+                font-size: 10px;
             }
         }
+    }
+
+    &.small {
+        height: 40px;
     }
 }

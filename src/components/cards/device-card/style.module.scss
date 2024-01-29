@@ -122,4 +122,14 @@
         }
     }
 
+
+    &.tablet,
+    &.mobile {
+        padding: 10px 0;
+
+        .body {
+            gap: 0;
+            padding-right: 10px;
+        }
+    }
 }

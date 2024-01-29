@@ -8,17 +8,22 @@ import { useNavigate } from "react-router-dom";
 import { Screen, Text } from "components";
 import { Button, DatePicker, Divider, Drawer, Form, Input } from "antd";
 import { WeekDayInputs } from "components/week-day-input";
+import { useResponsive } from "helper";
 
 export const AddSchedule = () => {
     const [selectedRooms, setSelectedRooms] = useState<number[]>([]);
     const [visible, setVisible] = useState(false);
     const navigate = useNavigate();
+    const { responsiveClasses } = useResponsive();
 
     return (
         <Screen
             title="Add Schedule"
             backBtn={{ onClick: () => navigate("/") }}
-            className={classes.addSchedule}>
+            className={`${classes.addSchedule} ${responsiveClasses(
+                classes.tablet,
+                classes.mobile
+            )}`}>
             <Text
                 tx="Implementing an efficient scheduling system for spaces and devices"
                 preset="bigTitle"
@@ -70,7 +75,11 @@ export const AddSchedule = () => {
                 open={visible}
                 onClose={() => setVisible(false)}
                 title={"ADD NEW SCHEDULE"}
-                footer={<Button type={"primary"} onClick={() => setVisible(false)}>ADD SCHEDULE</Button>}>
+                footer={
+                    <Button type={"primary"} onClick={() => setVisible(false)}>
+                        ADD SCHEDULE
+                    </Button>
+                }>
                 <Form layout="vertical">
                     <Form.Item label={"Schedule Name"} name={"name"}>
                         <Input />

@@ -1,8 +1,10 @@
 import React from "react";
 import { ResponsiveBar } from "@nivo/bar";
 import { weeklyUsageData } from "data/weeklyUsageData";
+import { useResponsive } from "helper";
 
 const WeeklyUsage = () => {
+    const { isDesktop } = useResponsive();
     return (
         <ResponsiveBar
             data={weeklyUsageData}
@@ -21,6 +23,10 @@ const WeeklyUsage = () => {
             enableGridY={false}
             labelSkipWidth={12}
             labelSkipHeight={12}
+            axisBottom={{
+                tickRotation: isDesktop ? 0 : 90,
+                tickSize: 0.3,
+            }}
             barComponent={props => {
                 const { bar } = props;
                 return (
@@ -55,7 +61,6 @@ const WeeklyUsage = () => {
                             ry={8} // Adjust this value for the vertical radius
                         />
                         {/* Label */}
-        
                     </g>
                 );
             }}
