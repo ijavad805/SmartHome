@@ -48,52 +48,70 @@ interface IProps {
 }
 export const Rooms: React.FC<IProps> = props => {
     const mainDivRef = useRef<HTMLDivElement>(null);
-    const { responsiveClasses, isDesktop } = useResponsive();
-    const height = useParallax({ end: 60, start: 280, endLine: 300 });
-
-    console.log(height);
-
+    const addRef = useRef<HTMLDivElement>(null);
+    const { responsiveClasses, isDesktop,isMobile } = useResponsive();
+    useParallax({
+        end: 70,
+        start: 280,
+        endLine: 200,
+        ref: mainDivRef,
+        style(progress, n) {
+            return {
+                height: `${n}px`,
+            };
+        },
+    });
+    useParallax({
+        end: 50,
+        start: 280,
+        endLine: 200,
+        ref: addRef,
+        style(progress, n) {
+            return {
+                height: `${n}px`,
+                "font-size": progress > 0.3 ? `10px` : "16px",
+                "flex-direction": progress > 0.5 ? `row` : "column"
+            };
+        },
+    });
     return (
         <div
             className={`${classes.rooms} ${responsiveClasses(classes.tablet, classes.mobile)}`}
-            style={{ height }}
             ref={mainDivRef}>
-            <div className={classes.container} style={{ height }}>
-                {roomsData.map((room, index) => (
-                    <div
-                        onClick={() => {
-                            props.onChangeRoom(index);
-                            if (mainDivRef.current) {
-                                mainDivRef.current.scrollTo({
-                                    behavior: "smooth",
-                                    top: !isDesktop ? 0 : index * (314 + 20),
-                                    left: isDesktop ? 0 : index * (162 + 20),
-                                });
-                            }
-                        }}
-                        className={classes.item}>
-                        <RoomCard
-                            key={index}
-                            image={room.image}
-                            activity={room.activity}
-                            light={room.light}
-                            name={room.name}
-                            tmp={room.tmp}
-                            active={props.activeRoom === index}
-                        />
+            {roomsData.map((room, index) => (
+                <div
+                    onClick={() => {
+                        props.onChangeRoom(index);
+                        if (mainDivRef.current && !isMobile) {
+                            mainDivRef.current.scrollTo({
+                                behavior: "smooth",
+                                top: !isDesktop ? 0 : index * (314 + 20),
+                                left: isDesktop ? 0 : index * (162 + 20),
+                            });
+                        }
+                    }}
+                    className={classes.item}>
+                    <RoomCard
+                        key={index}
+                        image={room.image}
+                        activity={room.activity}
+                        light={room.light}
+                        name={room.name}
+                        tmp={room.tmp}
+                        active={props.activeRoom === index}
+                    />
 
-                        <div
-                            className={`${classes.activator} ${
-                                props.activeRoom === index ? classes.active : ""
-                            }`}
-                        />
-                    </div>
-                ))}
-                <AddCard className={`${classes.addRoom}`}>
-                    <PlusOutlined />
-                    <div className={classes.text}>ADD SPACE</div>
-                </AddCard>
-            </div>
+                    <div
+                        className={`${classes.activator} ${
+                            props.activeRoom === index ? classes.active : ""
+                        }`}
+                    />
+                </div>
+            ))}
+            <AddCard className={`${classes.addRoom}`} ref={addRef}>
+                <PlusOutlined />
+                <div className={classes.text}>ADD SPACE</div>
+            </AddCard>
         </div>
     );
 };

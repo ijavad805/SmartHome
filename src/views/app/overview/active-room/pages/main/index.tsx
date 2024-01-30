@@ -9,10 +9,10 @@ export const ActiveRoomMainPage = () => {
     return (
         <Screen title="Bed Room 1" withDarkBg>
             <Row>
-                <Col span={16} sm={24} xs={24} md={16}>
+                <Col sm={24} xs={24} xl={16}>
                     <Widgets />
                 </Col>
-                <Col span={8} sm={24} xs={24} md={8}>
+                <Col sm={24} xs={24} xl={8}>
                     <Statistics />
                 </Col>
             </Row>

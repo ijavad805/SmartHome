@@ -2,6 +2,7 @@ import { BulbOutlined, FireOutlined } from "@ant-design/icons";
 import classes from "./style.module.scss";
 import { useResponsive } from "helper";
 import { useParallax } from "helper/useParallex";
+import { useRef } from "react";
 
 interface IProps {
     name: string;
@@ -12,25 +13,65 @@ interface IProps {
     active?: boolean;
 }
 export const RoomCard: React.FC<IProps> = props => {
-    const { responsiveClasses, isDesktop } = useResponsive();
-    const scale = useParallax({ start: 1, end: 0, endLine: 500 });
-    const height = useParallax({ start: 200, end: 30, endLine: 500 });
-
-    const style: React.CSSProperties = isDesktop
-        ? {}
-        : {
-              height,
-              transition: "unset",
-              padding: "10px 0 10px 0",
-          };
-
+    const { responsiveClasses } = useResponsive();
+    const activityRef = useRef<HTMLDivElement>(null);
+    const detailRef = useRef<HTMLDivElement>(null);
+    const mainCardRef = useRef<HTMLDivElement>(null);
+    const nameRef = useRef<HTMLDivElement>(null);
+    useParallax({
+        start: 1,
+        end: 0,
+        endLine: 500,
+        ref: activityRef,
+        style(progress, n) {
+            return {
+                opacity: progress > 0.3 ? `${n}` : 0,
+                display: progress === 1 ? "none" : "flex",
+            };
+        },
+    });
+    useParallax({
+        start: 1,
+        end: 0,
+        endLine: 500,
+        ref: detailRef,
+        style(progress, n) {
+            return {
+                opacity: progress > 0.3 ? `${n}` : 0,
+                display: progress === 1 ? "none" : "flex",
+            };
+        },
+    });
+    useParallax({
+        start: 200,
+        end: 30,
+        endLine: 500,
+        ref: mainCardRef,
+        style(progress, n) {
+            return {
+                height: `${n}px`,
+                padding: progress === 1 ? "10px 5px" : "20px",
+            };
+        },
+    });
+    useParallax({
+        start: 19,
+        end: 0,
+        endLine: 500,
+        ref: nameRef,
+        style(progress, n) {
+            return {
+                transform: `translate(0, ${n}px) !important`,
+            };
+        },
+    });
     return (
         <div
             className={`${classes.roomCard} ${
                 props.active ? classes.active : ""
             } ${responsiveClasses(classes.tablet, classes.mobile)}`}
-            style={style}>
-            <div className={classes.detail} style={{ opacity: `${scale}` }}>
+            ref={mainCardRef}>
+            <div className={classes.detail} ref={detailRef}>
                 {props.tmp && (
                     <div className={classes.item}>
                         <FireOutlined />
@@ -51,11 +92,12 @@ export const RoomCard: React.FC<IProps> = props => {
             <div className={classes.image}>{props.image}</div>
             <div
                 className={classes.roomName}
+                ref={nameRef}
                 style={{ transform: props.activity ? "translate(0, 19px)" : "translate(0, 10px)" }}>
                 {props.name}
             </div>
             {props.activity && (
-                <div className={classes.roomActivity}>
+                <div className={classes.roomActivity} ref={activityRef}>
                     Activity <b>{props.activity}%</b>
                 </div>
             )}
